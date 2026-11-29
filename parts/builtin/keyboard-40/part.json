@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "units": "mm",
+  "author": "cyberdeck-sim",
+  "license": "MIT",
+  "name": "40% keyboard",
+  "category": "input",
+  "color": "#4a4f5a",
+  "mass_g": 450,
+  "description": "12 x 4 ortholinear, 19.05 mm pitch.",
+  "power": {
+    "idle_w": 0.05,
+    "typ_w": 0.15,
+    "peak_w": 1.0,
+    "volts": 5.0
+  },
+  "connectors": [
+    {
+      "name": "bottom",
+      "point": [
+        0,
+        0,
+        0.0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "notes": "Power figures are rough planning estimates; measure your own hardware."
+}

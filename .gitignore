@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+*.log
+.DS_Store
+
+# User data: your imported parts and saved decks stay local
+# (every library folder except builtin: user/, imports, .sc imports)
+/parts/*
+!/parts/builtin/
+!/parts/user/
+/parts/user/*
+!/parts/user/.keep
+/decks/*
+!/decks/.keep
+
+# SolidCraft import scratch
+/.cache/

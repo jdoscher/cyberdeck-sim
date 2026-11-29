@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "units": "mm",
+  "author": "cyberdeck-sim",
+  "license": "MIT",
+  "name": "7\" touch display",
+  "category": "display",
+  "color": "#1b1f27",
+  "mass_g": 280,
+  "description": "Pi Touch Display 2 footprint (189.3 x 120.2 mm).",
+  "power": {
+    "idle_w": 1.5,
+    "typ_w": 2.5,
+    "peak_w": 3.5,
+    "volts": 5.0
+  },
+  "screen": {
+    "center": [
+      0,
+      0,
+      12
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "size": [
+      155,
+      87
+    ]
+  },
+  "connectors": [
+    {
+      "name": "back",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "name": "glass",
+      "point": [
+        0,
+        0,
+        12
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "notes": "Power figures are rough planning estimates; measure your own hardware."
+}

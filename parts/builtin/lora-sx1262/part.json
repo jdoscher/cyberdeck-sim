@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "units": "mm",
+  "author": "cyberdeck-sim",
+  "license": "MIT",
+  "name": "LoRa SX1262 + antenna",
+  "category": "radio",
+  "color": "#1f6f8b",
+  "mass_g": 20,
+  "description": "Meshtastic-style 915 MHz node with a folded rubber-duck antenna.",
+  "power": {
+    "idle_w": 0.05,
+    "typ_w": 0.15,
+    "peak_w": 0.6,
+    "volts": 3.3
+  },
+  "connectors": [
+    {
+      "name": "bottom",
+      "point": [
+        0,
+        0,
+        0.0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "notes": "Power figures are rough planning estimates; measure your own hardware."
+}

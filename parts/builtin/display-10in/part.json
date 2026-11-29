@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "units": "mm",
+  "author": "cyberdeck-sim",
+  "license": "MIT",
+  "name": "10.1\" IPS display",
+  "category": "display",
+  "color": "#1b1f27",
+  "mass_g": 380,
+  "description": "1280x800-class 10.1 inch panel with HDMI driver.",
+  "power": {
+    "idle_w": 2.5,
+    "typ_w": 4.0,
+    "peak_w": 6.0,
+    "volts": 12.0
+  },
+  "screen": {
+    "center": [
+      0,
+      0,
+      10
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "size": [
+      223,
+      125
+    ]
+  },
+  "connectors": [
+    {
+      "name": "back",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "name": "glass",
+      "point": [
+        0,
+        0,
+        10
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "notes": "Power figures are rough planning estimates; measure your own hardware."
+}

@@ -1,0 +1,113 @@
+# CYBERDECK//SIM
+
+> **Proof of concept, not maintained.** This is a first version built to test an idea. It works, but it
+> has rough edges, and I may not come back to it for a long while. Issues and pull requests may go
+> unanswered. It's MIT licensed, so please fork it, change it, and take it wherever you like.
+> See [Status and ideas for forks](#status-and-ideas-for-forks).
+
+![A demo deck in the amber theme: case tray, keyboard, Pi 5, battery and a hinged lid whose screen shows the live ASCII dashboard](docs/screenshot.png)
+
+A cyberdeck building simulator that runs in your browser and is served by plain Python (no pip installs).
+Drop in parts, low-poly built-ins or your own STL files, then attach them face to face, hinge lids,
+spin parts, explode the assembly, and watch the power budget and runtime update on an ASCII terminal,
+the same terminal that shows on the deck's own display.
+
+```bash
+python3 cyberdeck.py            # opens http://localhost:8787/
+```
+
+It needs Python 3.11 or newer on macOS, Windows or Linux (`py cyberdeck.py` on Windows). Options:
+`--port`, `--no-browser`, `--data DIR` (keep `parts/` and `decks/` somewhere else), and `--host 0.0.0.0`
+to share the app on your LAN. It binds to localhost only by default.
+
+## Using it
+
+| | |
+|---|---|
+| **Add parts** | Drag a part from the library into the view. Double-click adds it at its file coordinates. **⊕ all** next to a library folder adds every part in it, welded together. |
+| **SolidCraft designs** | Click **+ Import** (or drop a `.sc` on the window). SolidCraft lists the design's bodies, with ones hidden in SolidCraft unticked; pick the ones you want, an optional name prefix to strip, and a library folder. Each body becomes a part at its design coordinates, welded together in the deck. Re-importing the same design replaces those parts but keeps the power and mass data you entered. Needs SolidCraft installed (see below). |
+| **Your STLs** | Click **+ Import** or drop `.stl` files on the window. Set the units (mm, cm, in or m), the category, mass and power. Turn on *Keep file coordinates* for parts exported from one assembly, so they drop in already assembled. |
+| **Move / rotate** | Press **W** or **E** for the gizmo. Moves snap to the grid set in the toolbar and rotations snap to 15°. The gizmo moves the whole assembly the part belongs to. |
+| **Attach** | Press **A**, click the face on the part to move (it snaps to that face's centre), then click where it goes on the target. **Shift** swaps the snapping, **Alt/Option** welds the part where it already sits, and diamonds mark named connectors. |
+| **Joints** | Select an attached part. Make it a **hinge** (pick the edge) or a **spin** joint, drag the angle, set the limits, or press ▶ to animate. *Position on face* slides and twists it on the face it's mated to. |
+| **View** | Left-drag orbits, right-drag pans, the wheel zooms. **L** toggles shaded and line art, **F** frames everything, **X** explodes the view, and the theme menu sets the colours. |
+| **Overlaps** | Parts that intersect get a warning-coloured outline and a line in the terminal. Faces that only touch don't count. |
+| **Files** | **Save** writes `decks/<name>.deck`, a zip of the layout plus every non-built-in part it uses, so one file shares a whole build. **Open** lists saved decks or loads a `.deck` file, and dropping a `.deck` on the window opens it. |
+| **Export** | PNG screenshot, BOM as CSV (with power totals and runtime), the assembled deck as STL or 3MF (one object per part), or the `.deck` file. |
+
+Undo/redo is Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z, and **?** shows every control. The last deck autosaves in the browser.
+
+## SolidCraft (.sc) import
+
+A `.sc` design stores B-rep solids, not meshes, so the app runs SolidCraft's command-line tool to
+measure the design and export each body as STL. SolidCraft has to be installed. The app looks for
+`solidcraft-cli` on your PATH, then in `/Applications/SolidCraft.app` (macOS), `Program Files\SolidCraft`
+(Windows) and `/opt/solidcraft` (Linux). If yours lives elsewhere, point `CYBERDECK_SOLIDCRAFT` at the
+program or at `SolidCraft.app`:
+
+```bash
+CYBERDECK_SOLIDCRAFT=~/Apps/SolidCraft.app python3 cyberdeck.py
+```
+
+The startup message says whether SolidCraft was found. Without it, everything else works and `.sc`
+imports explain what's missing. A design whose timeline has a failing feature still imports, the way it
+opens in the app.
+
+## Power model
+
+Each part has idle, typical and peak watts. Batteries add Wh (and optionally a max output rating), and a
+regulator part sets the conversion efficiency; without one the app assumes 85%. Runtime is
+`battery Wh × efficiency ÷ load`. The built-in power numbers are ballpark planning figures, not
+measurements. Edit them per part (**Make editable copy** for built-ins) to match your hardware.
+
+## Parts
+
+Parts live in `parts/<source>/<slug>/` as `part.stl` plus `part.json`. Built-ins are in `parts/builtin/`
+(generated by `tools/make_builtin_parts.py`), and imports go to `parts/user/`. See
+[docs/PART_FORMAT.md](docs/PART_FORMAT.md) to make your own or share them as part packs (**Part pack** in
+the inspector downloads one, **+ Part pack** installs one).
+
+Bulk import from the command line:
+
+```bash
+python3 tools/import_stl.py --source mykit --keep-coords path/to/*.stl
+```
+
+## Development
+
+Python standard library only. The front end is plain ES modules with three.js r170 vendored in `web/vendor/`,
+so there's no build step and nothing fetched at runtime.
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+Code map: `cyberdeck.py` starts the server; `simlib/` is the Python side (STL parsing and writing, the part
+library, `.deck` files, 3MF export, the HTTP API); `web/js/` is the editor (`assembly.js` holds the mate tree
+and joints, `app.js` the scene and input, `overlap.js` the intersection check, `stats.js` power and runtime,
+`terminal.js` the ASCII dashboard).
+
+## Status and ideas for forks
+
+Version 0.1.0 is a proof of concept. What it is not:
+
+- **Not a physics engine.** Parts sit in a rigid tree of mates (fixed, hinge with limits, spin). There's no
+  gravity, collision response or cable routing, and overlaps are only highlighted.
+- **Not CAD.** You can't edit geometry; parts are whatever STL you bring in.
+- **Not fast on huge meshes.** The overlap check is a brute-force ray test with a 120 ms budget, so
+  assemblies with very high-poly STLs report partial results.
+- **Power figures are estimates.** The built-in parts' watts and Wh are ballpark numbers, not measurements.
+- **Lightly tested.** The Python side has unit tests; the browser side was tested in Chrome
+  on macOS. Other browsers, Windows and Linux should work but haven't been tried.
+
+Things a fork could take on: a bigger built-in part library (or a shared part-pack index), cable and
+connector routing, weight balance and centre of gravity, thermal estimates, measured power profiles, snapping
+to mounting holes, and a hosted static build (the editor already runs in the browser; only file storage and
+export need the Python server).
+
+There's no roadmap and no promise of support. If you build something with it, a link back is appreciated
+but not required.
+
+## License
+
+MIT (see LICENSE). three.js is MIT (`web/vendor/three/addons/LICENSE`).

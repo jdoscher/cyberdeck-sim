@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "units": "mm",
+  "author": "cyberdeck-sim",
+  "license": "MIT",
+  "name": "Raspberry Pi 5",
+  "category": "compute",
+  "color": "#2f7d4a",
+  "mass_g": 46,
+  "description": "85 x 56 mm SBC, ports on the +X edge.",
+  "power": {
+    "idle_w": 2.7,
+    "typ_w": 5.0,
+    "peak_w": 12.0,
+    "volts": 5.0
+  },
+  "connectors": [
+    {
+      "name": "bottom",
+      "point": [
+        0,
+        0,
+        0.0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "name": "top",
+      "point": [
+        0,
+        0,
+        1.6
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "notes": "Power figures are rough planning estimates; measure your own hardware."
+}

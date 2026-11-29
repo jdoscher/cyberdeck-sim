@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "units": "mm",
+  "author": "cyberdeck-sim",
+  "license": "MIT",
+  "name": "Carry handle",
+  "category": "structure",
+  "color": "#2b2e35",
+  "mass_g": 60,
+  "connectors": [
+    {
+      "name": "bottom",
+      "point": [
+        0,
+        0,
+        0.0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ]
+}

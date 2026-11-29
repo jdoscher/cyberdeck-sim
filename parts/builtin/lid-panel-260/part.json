@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "units": "mm",
+  "author": "cyberdeck-sim",
+  "license": "MIT",
+  "name": "Lid panel 260x180",
+  "category": "structure",
+  "color": "#5b5e66",
+  "mass_g": 160,
+  "description": "Flat lid that hinges on the tray rim.",
+  "connectors": [
+    {
+      "name": "bottom",
+      "point": [
+        0,
+        0,
+        0.0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "name": "top",
+      "point": [
+        0,
+        0,
+        4
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

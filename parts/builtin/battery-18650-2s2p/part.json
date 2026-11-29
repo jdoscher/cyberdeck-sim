@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "units": "mm",
+  "author": "cyberdeck-sim",
+  "license": "MIT",
+  "name": "18650 pack 2S2P",
+  "category": "power",
+  "color": "#3a59c8",
+  "mass_g": 200,
+  "description": "Four 3000 mAh cells, 7.4 V nominal, 43 Wh. Add a BMS.",
+  "power": {
+    "idle_w": 0.0,
+    "typ_w": 0.0,
+    "peak_w": 0.0,
+    "volts": 7.4
+  },
+  "battery": {
+    "wh": 43.2,
+    "volts": 7.4,
+    "max_w": 60
+  },
+  "connectors": [
+    {
+      "name": "bottom",
+      "point": [
+        0,
+        0,
+        0.0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "name": "top",
+      "point": [
+        0,
+        0,
+        18.6
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "notes": "Capacity assumes 3000 mAh cells."
+}

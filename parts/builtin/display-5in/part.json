@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "units": "mm",
+  "author": "cyberdeck-sim",
+  "license": "MIT",
+  "name": "5\" HDMI display",
+  "category": "display",
+  "color": "#1b1f27",
+  "mass_g": 120,
+  "description": "800x480-class 5 inch panel with driver board.",
+  "power": {
+    "idle_w": 1.0,
+    "typ_w": 1.5,
+    "peak_w": 2.0,
+    "volts": 5.0
+  },
+  "screen": {
+    "center": [
+      0,
+      0,
+      8
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "size": [
+      108,
+      65
+    ]
+  },
+  "connectors": [
+    {
+      "name": "back",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "name": "glass",
+      "point": [
+        0,
+        0,
+        8
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "notes": "Power figures are rough planning estimates; measure your own hardware."
+}

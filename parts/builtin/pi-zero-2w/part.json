@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "units": "mm",
+  "author": "cyberdeck-sim",
+  "license": "MIT",
+  "name": "Raspberry Pi Zero 2 W",
+  "category": "compute",
+  "color": "#2f7d4a",
+  "mass_g": 11,
+  "description": "65 x 30 mm, header fitted.",
+  "power": {
+    "idle_w": 0.6,
+    "typ_w": 1.4,
+    "peak_w": 3.0,
+    "volts": 5.0
+  },
+  "connectors": [
+    {
+      "name": "bottom",
+      "point": [
+        0,
+        0,
+        0.0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "notes": "Power figures are rough planning estimates; measure your own hardware."
+}

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBERDECK//SIM</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body data-theme="amber">
+<header id="toolbar">
+  <div class="logo">CYBERDECK<span>//</span>SIM</div>
+  <div class="group">
+    <button data-act="new" title="New deck">New</button>
+    <button data-act="open" title="Open a saved deck">Open</button>
+    <button data-act="save" title="Save deck (Cmd/Ctrl+S)">Save</button>
+    <div class="menu">
+      <button title="Export">Export ▾</button>
+      <div class="menu-items">
+        <button data-act="export-png">Screenshot (PNG)</button>
+        <button data-act="export-bom">Bill of materials (CSV)</button>
+        <button data-act="export-stl">Assembly (STL)</button>
+        <button data-act="export-3mf">Assembly (3MF)</button>
+        <button data-act="export-deck">Download .deck</button>
+      </div>
+    </div>
+  </div>
+  <div class="group">
+    <button data-act="undo" title="Undo (Cmd/Ctrl+Z)">↶</button>
+    <button data-act="redo" title="Redo (Shift+Cmd/Ctrl+Z)">↷</button>
+  </div>
+  <div class="group modes">
+    <button data-mode="select" title="Select (Q)">Select</button>
+    <button data-mode="move" title="Move (W)">Move</button>
+    <button data-mode="rotate" title="Rotate (E)">Rotate</button>
+    <button data-mode="attach" title="Attach face to face (A)">Attach</button>
+  </div>
+  <div class="group">
+    <label title="Grid snap for moves">snap
+      <select id="snap"><option value="0">off</option><option value="1">1</option><option value="5" selected>5</option><option value="10">10</option></select>mm</label>
+    <button data-act="lineart" title="Shaded / line art (L)">Line art</button>
+    <button data-act="fit" title="Frame everything (F)">Fit</button>
+    <label title="Exploded view (X)">explode <input id="explode" type="range" min="0" max="1" step="0.01" value="0"></label>
+  </div>
+  <div class="group right">
+    <select id="theme" title="Theme">
+      <option value="amber">Amber</option><option value="green">Green phosphor</option>
+      <option value="synthwave">Synthwave</option><option value="ice">Ice</option>
+    </select>
+    <button data-act="help" title="Keys and mouse">?</button>
+  </div>
+</header>
+
+<aside id="library">
+  <input id="search" placeholder="search parts…" autocomplete="off">
+  <div class="lib-actions">
+    <button data-act="import-stl" title="Import .stl meshes or SolidCraft .sc designs">+ Import</button>
+    <button data-act="import-pack">+ Part pack</button>
+  </div>
+  <div id="partlist"></div>
+  <input id="file-stl" type="file" accept=".stl,.sc" multiple hidden>
+  <input id="file-pack" type="file" accept=".zip" hidden>
+  <input id="file-deck" type="file" accept=".deck,.zip" hidden>
+</aside>
+
+<main id="viewport">
+  <div id="hud"><span id="status">booting…</span></div>
+  <div id="hint"></div>
+  <div class="scanlines"></div>
+</main>
+
+<aside id="side">
+  <section id="inspector"><div class="empty">Select a part, or drag one in from the library.</div></section>
+  <section id="termwrap"><pre id="term"></pre><div class="scanlines"></div></section>
+</aside>
+
+<dialog id="dlg-import">
+  <form method="dialog">
+    <h3>Import STL</h3>
+    <p id="imp-files" class="dim"></p>
+    <label>Name <input name="name" required></label>
+    <div class="row">
+      <label>Units <select name="units"><option>mm</option><option>cm</option><option>in</option><option>m</option></select></label>
+      <label>Category <select name="category">
+        <option>structure</option><option>compute</option><option>display</option><option>input</option>
+        <option>power</option><option>radio</option><option>misc</option></select></label>
+      <label>Color <input name="color" type="color" value="#8a8f98"></label>
+    </div>
+    <label class="check"><input type="checkbox" name="keep"> Keep file coordinates (parts exported from one assembly drop in already assembled)</label>
+    <div class="row">
+      <label>Mass g <input name="mass_g" type="number" step="any" placeholder="auto"></label>
+      <label>Idle W <input name="idle_w" type="number" step="any" value="0"></label>
+      <label>Typical W <input name="typ_w" type="number" step="any" value="0"></label>
+      <label>Peak W <input name="peak_w" type="number" step="any" value="0"></label>
+    </div>
+    <div class="row">
+      <label>Battery Wh <input name="wh" type="number" step="any" placeholder="—"></label>
+      <label>Battery V <input name="bv" type="number" step="any" placeholder="—"></label>
+      <label>Regulator eff % <input name="eff" type="number" step="any" placeholder="—"></label>
+    </div>
+    <menu><button value="cancel" formnovalidate>Cancel</button><button value="ok" class="primary">Import</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dlg-sc">
+  <form method="dialog">
+    <h3>Import SolidCraft design</h3>
+    <p class="dim" id="sc-info"></p>
+    <div class="sc-tools"><a href="#" data-sc="all">all</a> · <a href="#" data-sc="none">none</a> · <a href="#" data-sc="visible">visible in SolidCraft</a> · <a href="#" data-sc="closed">closed solids</a></div>
+    <div id="sc-bodies"></div>
+    <div class="row">
+      <label>Library folder <input name="source" required pattern="[a-z0-9_\-]{1,40}"></label>
+      <label>Strip name prefix <input name="strip" placeholder="e.g. mykit "></label>
+      <label>Mesh quality <select name="quality"><option>standard</option><option>fine</option><option>finest</option></select></label>
+    </div>
+    <label class="check"><input type="checkbox" name="replace" checked> Re-import replaces parts with the same name (keeps their power and mass data)</label>
+    <label class="check"><input type="checkbox" name="place" checked> Add them to the deck, assembled and welded together</label>
+    <menu><button value="cancel" formnovalidate>Cancel</button><button value="ok" class="primary">Import</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dlg-open">
+  <form method="dialog">
+    <h3>Open deck</h3>
+    <div id="decklist"></div>
+    <menu><button value="file" type="button" id="open-file">From file…</button><button value="cancel">Close</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dlg-save">
+  <form method="dialog">
+    <h3>Save deck</h3>
+    <label>Name <input name="name" required pattern="[A-Za-z0-9 ._()\-]{1,80}"></label>
+    <menu><button value="cancel" formnovalidate>Cancel</button><button value="ok" class="primary">Save</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dlg-help">
+  <form method="dialog">
+    <h3>Controls</h3>
+<pre>
+MOUSE   left-drag orbit/tilt · right-drag pan · wheel zoom
+        click selects · drag a library part into the view to add it
+Q W E   select · move · rotate gizmo (moves the whole assembly a part belongs to)
+A       attach: click a face on the part to move, then a face on the target.
+        The moving part's face snaps to its centre and lands where you click
+        on the target; Shift swaps that. Diamonds are named connectors.
+        Alt/Option on the second click welds the part where it already is.
+        "⊕ all" in the library adds a whole folder at its file coordinates,
+        welded together; Detach frees a piece.
+L       shaded / line art        F  frame all        X  explode toggle
+D       duplicate                Del  delete         Esc  cancel / deselect
+Cmd/Ctrl+Z undo · Shift+Cmd/Ctrl+Z redo · Cmd/Ctrl+S save
+JOINTS  select an attached part: make it a hinge (pick the edge) or a spin
+        joint, then drag the angle or press ▶ to animate.
+Overlaps are checked against the meshes and outlined in the warning colour.
+</pre>
+    <menu><button value="ok" class="primary">OK</button></menu>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

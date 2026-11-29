@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "units": "mm",
+  "author": "cyberdeck-sim",
+  "license": "MIT",
+  "name": "Deck tray 260x180",
+  "category": "structure",
+  "color": "#5b5e66",
+  "mass_g": 350,
+  "description": "Open-top printed tray, 3 mm walls, 40 mm deep.",
+  "connectors": [
+    {
+      "name": "floor",
+      "point": [
+        0,
+        0,
+        3
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "rim",
+      "point": [
+        0,
+        0,
+        40
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "bottom",
+      "point": [
+        0,
+        0,
+        0.0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ]
+}
